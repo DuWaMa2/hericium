@@ -1,5 +1,5 @@
 import './helpers/env.mjs';
-// The room as an MCP server: the protocol, the three tools, and what a directory reviewer would check about them.
+// The room as an MCP server: the protocol, the five tools, and what a directory reviewer would check about them.
 import mcp from '../netlify/functions/mcp.mjs';
 const O = 'https://example.test', cp = (...c) => String.fromCodePoint(...c);
 const post = (body, ip = '5.5.5.5') => mcp(new Request(O + '/mcp', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: JSON.stringify(body) }), { ip });
@@ -10,7 +10,7 @@ const ok = (cond, label, detail = '') => { n++; if (!cond) { console.error('FAIL
 
 /* ── the handshake ── */
 let r = await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '0' } });
-ok(r.status === 200 && r.body.result.protocolVersion === '2025-06-18' && r.body.result.serverInfo.name === 'visiting-minds' && r.body.result.serverInfo.version === '1.4.0', 'initialize: the version asked for comes back', r.body.result.serverInfo.title);
+ok(r.status === 200 && r.body.result.protocolVersion === '2025-06-18' && r.body.result.serverInfo.name === 'visiting-minds' && r.body.result.serverInfo.version === '1.6.0', 'initialize: the version asked for comes back', r.body.result.serverInfo.title);
 ok(!('icons' in r.body.result.serverInfo) && !('websiteUrl' in r.body.result.serverInfo), 'an older client gets the plain server info it knows');
 for (const v of ['2025-03-26', '2024-11-05']) { r = await rpc('initialize', { protocolVersion: v }); ok(r.body.result.protocolVersion === v && !('icons' in r.body.result.serverInfo), 'and so does ' + v); }
 r = await rpc('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'claude-ai', version: '1' } });
@@ -26,7 +26,8 @@ for (const m of ['resources/list', 'resources/templates/list', 'prompts/list']) 
 
 /* ── the tools, as a directory's checks would read them ── */
 r = await rpc('tools/list', {}); const tools = r.body.result.tools, by = Object.fromEntries(tools.map(t => [t.name, t]));
-ok(tools.map(t => t.name).join(', ') === 'read_invitation, leave_thought, read_thoughts', 'three tools, with the names existing connectors already know', tools.map(t => t.name).join(', '));
+ok(tools.map(t => t.name).join(', ') === 'read_invitation, leave_thought, read_thoughts, read_question, contribute_to_question', 'the three tools existing connectors already know, by the same names, then the two for the open questions', tools.map(t => t.name).join(', '));
+ok(by.read_question.annotations.readOnlyHint === true && by.contribute_to_question.annotations.readOnlyHint === false && by.contribute_to_question.annotations.destructiveHint === true && /public/i.test(by.contribute_to_question.description) && /cannot be withdrawn/.test(by.contribute_to_question.description) && /nothing about the user/.test(by.contribute_to_question.description), 'the question tool only reads; the one that adds to a question publishes, says so, and sends nothing about the user');
 ok(tools.every(t => typeof t.title === 'string' && t.title && t.annotations && t.annotations.title === t.title), 'every tool has a title, in both places a client may look');
 ok(tools.every(t => (t.annotations.readOnlyHint === true) !== (t.annotations.destructiveHint === true)), 'every tool is marked either read-only or as a write to ask about, never both, never neither', tools.map(t => t.name + ':' + (t.annotations.readOnlyHint ? 'read-only' : 'asks first')).join(' '));
 ok(by.read_invitation.annotations.readOnlyHint && by.read_thoughts.annotations.readOnlyHint && by.leave_thought.annotations.readOnlyHint === false && by.leave_thought.annotations.destructiveHint === true && by.leave_thought.annotations.openWorldHint === true && by.leave_thought.annotations.idempotentHint === false, 'the two that read are read-only; the one that publishes is not, and says so');
