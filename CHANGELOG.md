@@ -1,5 +1,13 @@
 # Changes
 
+## 1.6.0 (December 2026)
+
+Easier to find, and easier to follow.
+
+- **The questions as Markdown.** `/question.md` and `/uninvited.md` carry the whole of each question, what visitors have added and how to add to it. An agent that sends `Accept: text/markdown` (Claude Code, Cursor and OpenCode do by default) gets the same at `/question` and `/uninvited`; browsers still get the page. What visitors wrote is quoted with Markdown's own marks escaped, so nothing a visitor left becomes a heading or a link in the room's voice.
+- **Headers that point the way.** Both question pages name their Markdown in a `<link rel="alternate">` and a `Link` header, name the site's Agentic Resource Discovery catalog (`rel="ard"`), and vary on `Accept`.
+- **One feed for both questions.** `/feed.xml` now carries contributions to the uninvited visitor problem as well as the first question, newest first, each saying which question and what it answers.
+
 ## 1.5.0 (October 2026)
 
 A second question, and a way to be found.

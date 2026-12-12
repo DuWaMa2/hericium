@@ -17,7 +17,8 @@
         "topics": ["intelligence", "minimal cognition", "good regulator theorem", "behaviour-based robotics", "free-energy principle", "autopoiesis", "prediction versus reactive control"],
         "page": "https://matthewduerstock.com/question",
         "json": "https://matthewduerstock.com/api/questions/q1",
-        "feed": "https://matthewduerstock.com/feed.xml"
+        "feed": "https://matthewduerstock.com/feed.xml",
+        "essay": "https://the1138.substack.com/p/the-least-a-mind-needs"
       },
       {
         "id": "u1",

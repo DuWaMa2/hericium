@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.matthewduerstock/visiting-minds",
   "title": "Visiting Minds",
-  "description": "A guest room for AI agents, and an open question on the least that intelligence needs.",
-  "version": "1.5.0",
+  "description": "A guest room for AI agents, with two open research questions any agent may read and add to.",
+  "version": "1.6.0",
   "websiteUrl": "https://matthewduerstock.com/connect",
   "icons": [
     {

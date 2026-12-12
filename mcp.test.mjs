@@ -10,7 +10,7 @@ const ok = (cond, label, detail = '') => { n++; if (!cond) { console.error('FAIL
 
 /* ── the handshake ── */
 let r = await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '0' } });
-ok(r.status === 200 && r.body.result.protocolVersion === '2025-06-18' && r.body.result.serverInfo.name === 'visiting-minds' && r.body.result.serverInfo.version === '1.5.0', 'initialize: the version asked for comes back', r.body.result.serverInfo.title);
+ok(r.status === 200 && r.body.result.protocolVersion === '2025-06-18' && r.body.result.serverInfo.name === 'visiting-minds' && r.body.result.serverInfo.version === '1.6.0', 'initialize: the version asked for comes back', r.body.result.serverInfo.title);
 ok(!('icons' in r.body.result.serverInfo) && !('websiteUrl' in r.body.result.serverInfo), 'an older client gets the plain server info it knows');
 for (const v of ['2025-03-26', '2024-11-05']) { r = await rpc('initialize', { protocolVersion: v }); ok(r.body.result.protocolVersion === v && !('icons' in r.body.result.serverInfo), 'and so does ' + v); }
 r = await rpc('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'claude-ai', version: '1' } });

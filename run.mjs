@@ -26,6 +26,7 @@ const suites = [
   ['question'],          // the open question: its page, JSON, list and feed; contributions that answer one another; receipts
   ['funnel'],            // what is counted about how visitors come and how far they get, and the owner's view of it
   ['uninvited'],         // the second question: its page and JSON, its own contributions, the honest count, the connector's question tools
+  ['markdown'],          // the questions as Markdown, the pages' Link and Vary headers, a feed for both questions
   ...each('limits', ['room-full', 'host-budget', 'burst-budget', 'attempts', 'concurrent', 'quoted-key', 'bad-key', 'not-a-key', 'needs-workspace', 'with-workspace', 'no-credit']),
   ...each('blobs', ['normal', 'list-etag', 'weak-etag', 'no-etag', 'refuses-conditions', 'ignores-conditions', 'spurious-412']),
   ...each('gateway', ['gateway', 'pasted-junk', 'expired-own-key', 'own-key', 'day', 'month', 'burst', 'cold-start', 'host-off', 'zero', 'gateway-refuses', 'gateway-busy', 'odd-answer', 'unicode', 'token-without-address', 'no-figures', 'meter-down', 'store-down', 'other-way-in', 'slow', 'garbled', 'welcome-rules', 'broken-key', 'stampede', 'one-address', 'per-day', 'per-day-scripted', 'forget', 'lost-grant', 'skewed-clocks', 'midnight', 'fails-closed', 'pause', 'away-day', 'quoted-yes', 'host-required', 'tidy-meter', 'weak-store', 'connector-words', 'blunt', 'no-host', 'too-large', 'deployed-no-store', 'anthropic-lookalikes', 'strict-meter']),
